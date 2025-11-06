@@ -1,0 +1,34 @@
+@startuml diagram
+
+title MER - 
+
+skinparam linetype ortho
+
+entity "quadrinho" as quadrinho {
+  *id : number <<generated>>
+  --
+  *nome : text
+  editora: text
+  valor: monetary
+}
+
+entity "pacote" as pacote {
+  *id : number <<generated>>
+  --
+  status: text
+}
+
+entity "itens_pacote" as itens_pacote {
+  *id : number <<generated>>
+  --
+  *pacote_id : number <<FK>>
+  *quadrinho_id : number <<FK>>
+  quantidade: number
+  valor: monetary
+ 
+}
+
+quadrinho ||--o{ itens_pacote
+pacote ||--o{ itens_pacote
+
+@enduml
